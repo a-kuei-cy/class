@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家長入校共讀打卡系統</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            overflow: hidden;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #4a5568;
+        }
+        
+        input[type="text"], input[type="password"], input[type="file"] {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input[type="text"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 5px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .clear-btn {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+        }
+        
+        .clear-btn:hover {
+            box-shadow: 0 5px 15px rgba(229, 62, 62, 0.4);
+        }
+        
+        #admin-section {
+            display: none;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-left-color: #f0932b;
+        }
+        
+        #admin-section h2 {
+            color: #f0932b;
+        }
+        
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f7fafc;
+        }
+        
+        #stats {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        #stats ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        #stats li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+        }
+        
+        #stats li:last-child {
+            border-bottom: none;
+        }
+        
+        .message {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+        
+        .error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 家長入校共讀打卡系統</h1>
+
+        <!-- 家長打卡區 -->
+        <div class="section">
+            <h2>📝 家長打卡</h2>
+            <div class="form-group">
+                <label for="class">班級：</label>
+                <input type="text" id="class" placeholder="例如: 1A">
+            </div>
+            <div class="form-group">
+                <label for="name">姓名：</label>
+                <input type="text" id="name" placeholder="例如: 張三">
+            </div>
+            <button onclick="checkIn()">✅ 打卡入校</button>
+            <div id="checkin-message" class="message"></div>
+        </div>
+
+        <!-- 管理者入口 -->
+        <div class="section">
+            <h2>🔐 管理者後臺</h2>
+            <div class="form-group">
+                <label for="password">密碼：</label>
+                <input type="password" id="password">
+            </div>
+            <button onclick="login()">🚀 登入後臺</button>
+            <div id="login-message" class="message"></div>
+        </div>
+
+        <!-- 管理者後臺區 (隱藏) -->
+        <div id="admin-section" class="section">
+            <h2>⚙️ 管理者面板</h2>
+            <button onclick="logout()">🚪 登出</button><br><br>
+
+            <!-- 統計 -->
+            <h3>📊 打卡統計</h3>
+            <div id="stats"></div>
+
+            <!-- 所有打卡資料 -->
+            <h3>📋 打卡記錄</h3>
+            <table id="data-table">
+                <thead>
+                    <tr>
+                        <th>班級</th>
+                        <th>姓名</th>
+                        <th>打卡日期時間</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <!-- 匯出/匯入 -->
+            <h3>💾 資料管理</h3>
+            <button onclick="exportData()">📤 匯出資料 (JSON)</button>
+            <button onclick="clearData()" class="clear-btn">🗑️ 清除所有資料</button>
+            <br><br>
+            <input type="file" id="import-file" accept=".json">
+            <button onclick="importData()">📥 匯入資料</button>
+            <div id="import-message" class="message"></div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PASSWORD = 'admin123'; // 設定管理者密碼 (實際使用時應更安全)
+        let checkins = JSON.parse(localStorage.getItem('checkins')) || [];
+
+        // 格式化日期
+        function formatDate(isoString) {
+            const date = new Date(isoString);
+            return date.toLocaleString('zh-TW', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+
+        // 打卡功能
+        function checkIn() {
+            const className = document.getElementById('class').value.trim();
+            const name = document.getElementById('name').value.trim();
+            if (!className || !name) {
+                showMessage('checkin-message', '請填寫班級和姓名！', 'error');
+                return;
+            }
+            const date = new Date().toISOString();
+            checkins.push({ class: className, name: name, date: date });
+            saveData();
+            showMessage('checkin-message', `打卡成功！時間：${formatDate(date)}`, 'success');
+            document.getElementById('class').value = '';
+            document.getElementById('name').value = '';
+        }
+
+        // 顯示訊息
+        function showMessage(id, text, type) {
+            const element = document.getElementById(id);
+            element.textContent = text;
+            element.className = `message ${type}`;
+            setTimeout(() => {
+                element.textContent = '';
+                element.className = 'message';
+            }, 5000);
+        }
+
+        // 登入
+        function login() {
+            const password = document.getElementById('password').value;
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('admin-section').style.display = 'block';
+                showMessage('login-message', '登入成功！', 'success');
+                loadDataTable();
+                loadStats();
+            } else {
+                showMessage('login-message', '密碼錯誤！', 'error');
+            }
+            document.getElementById('password').value = '';
+        }
+
+        // 登出
+        function logout() {
+            document.getElementById('admin-section').style.display = 'none';
+        }
+
+        // 儲存資料到 localStorage
+        function saveData() {
+            localStorage.setItem('checkins', JSON.stringify(checkins));
+        }
+
+        // 載入資料表格
+        function loadDataTable() {
+            const tbody = document.querySelector('#data-table tbody');
+            tbody.innerHTML = '';
+            checkins.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.class}</td>
+                    <td>${item.name}</td>
+                    <td>${formatDate(item.date)}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // 載入統計
+        function loadStats() {
+            const statsDiv = document.getElementById('stats');
+            const classStats = {};
+            checkins.forEach(item => {
+                if (!classStats[item.class]) {
+                    classStats[item.class] = new Set();
+                }
+                classStats[item.class].add(item.name); // 使用 Set 避免重複姓名計數
+            });
+            let html = '<ul>';
+            for (const [cls, names] of Object.entries(classStats)) {
+                html += `<li>👥 ${cls} 班：${names.size} 人打卡</li>`;
+            }
+            html += '</ul>';
+            if (Object.keys(classStats).length === 0) {
+                html = '<p>目前無打卡記錄</p>';
+            }
+            statsDiv.innerHTML = html;
+        }
+
+        // 匯出資料
+        function exportData() {
+            const dataStr = JSON.stringify(checkins, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+            const exportFileDefaultName = `checkins_${new Date().toISOString().split('T')[0]}.json`;
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            showMessage('import-message', '匯出成功！', 'success');
+        }
+
+        // 清除資料
+        function clearData() {
+            if (confirm('確定要清除所有打卡資料嗎？此操作無法復原！')) {
+                checkins = [];
+                saveData();
+                loadDataTable();
+                loadStats();
+                showMessage('import-message', '所有資料已清除！', 'error');
+            }
+        }
+
+        // 匯入資料
+        function importData() {
+            const file = document.getElementById('import-file').files[0];
+            if (!file) {
+                showMessage('import-message', '請選擇檔案！', 'error');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        checkins = imported;
+                        saveData();
+                        loadDataTable();
+                        loadStats();
+                        showMessage('import-message', '匯入成功！', 'success');
+                    } else {
+                        throw new Error('無效格式');
+                    }
+                } catch (err) {
+                    showMessage('import-message', '匯入失敗：無效的 JSON 檔案！', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+    </script>
+</body>
+</html>
